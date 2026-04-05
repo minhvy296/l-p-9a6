@@ -1,0 +1,18 @@
+import anthropic
+
+client = anthropic.Anthropic(
+    # defaults to os.environ.get("ANTHROPIC_API_KEY")
+    api_key="my_api_key",
+)
+
+message = client.messages.create(
+    model="claude-sonnet-4-6",
+    max_tokens=20000,
+    temperature=1,
+    system="Tạo một trang web / ứng dụng / sản phẩm kỹ thuật số với chủ đề “Thanh Xuân Lớp 9A6”.\n\nYêu cầu tổng thể:\n- Giao diện nhẹ nhàng, cảm xúc, mang màu sắc thanh xuân (tone hồng, cam, vàng pastel).\n- Có hiệu ứng mượt, chuyển cảnh nhẹ, tạo cảm giác hoài niệm.\n- Font chữ dễ đọc, có thể hơi nghệ thuật nhưng không khó nhìn.\n\nBố cục gồm các phần:\n\n1. Trang mở đầu (Intro):\n- Tiêu đề lớn: “Thanh Xuân Lớp 9A6”\n- Dòng mô tả ngắn: “Một thời học sinh – Một đời kỷ niệm”\n- Có hiệu ứng xuất hiện (fade in hoặc zoom nhẹ)\n\n2. Phần thư viện ảnh (Gallery):\n- Cho phép hiển thị nhiều hình ảnh của lớp\n- Mỗi ảnh có:\n  + Hình ảnh (chỗ để thêm link hoặc upload)\n  + Chú thích ngắn (ví dụ: “Ngày đầu đi học”, “Tiết học vui vẻ”, “Chụp ảnh kỷ yếu”)\n- Có thể hiển thị dạng slideshow hoặc grid\n- Khi bấm vào ảnh có thể xem to (lightbox)\n\n3. Phần kỷ niệm / lời nhắn:\n- Một đoạn văn ngắn về thanh xuân lớp 9A6\n- Có thể thêm nhiều lời nhắn nhỏ như:\n  + “Cảm ơn vì đã cùng nhau trưởng thành”\n  + “Mãi nhớ những giờ ra chơi”\n  + “Tuổi học trò là đẹp nhất”\n\n4. Phần danh sách thành viên:\n- Tiêu đề: “Thành viên lớp 9A6”\n- Hiển thị đầy đủ:\n  + 44 học sinh (dạng danh sách hoặc lưới)\n  + 1 giáo viên chủ nhiệm\n\n- Giáo viên chủ nhiệm:\n  Nguyễn Thị Mỹ Hiến\n\n- Danh sách học sinh:\n  (chừa chỗ để điền 44 tên học sinh vào đây)\n\n5. Phần kết:\n- Một câu kết cảm xúc, ví dụ:\n  “Dù sau này mỗi người một nơi, nhưng thanh xuân lớp 9A6 sẽ mãi ở trong tim”\n- Có thể thêm hiệu ứng trái tim hoặc ánh sáng nhẹ\n\nYêu cầu bổ sung:\n- Có chỗ để dễ dàng thêm/sửa ảnh và chú thích\n- Thiết kế phù hợp xem trên điện thoại và máy tính\n- Có thể thêm nhạc nền nhẹ nhàng (tùy chọn)\n- Tạo cảm giác hoài niệm, ấm áp, đáng nhớ\n\nPhong cách:\n- Nhẹ nhàng, cảm xúc, học sinh, tuổi teen\n- Không quá rối mắt\n- Ưu tiên trải nghiệm người dùng",
+    messages=[],
+    thinking={
+        "type": "disabled"
+    }
+)
+print(message.content)
